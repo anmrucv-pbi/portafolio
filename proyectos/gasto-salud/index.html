@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gasto en salud por destino · Andrea Meaño</title>
+<meta name="description" content="Proyecto de muestra de BI con datos públicos de la OCDE: tablero interactivo, consultas SQL y hallazgos sobre el gasto en salud por habitante en 35 países.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/estilo.css">
+</head>
+<body>
+<nav class="top"><div class="w"><b>Andrea Meaño</b><a href="../../index.html">Inicio</a><a href="../../index.html#proyectos">Proyectos</a><a href="#sql">SQL</a></div></nav>
+
+<header class="campo"><div class="w" style="padding-top:44px;padding-bottom:36px">
+  <span class="tag" style="color:#1d1d1d">Proyecto de muestra con datos públicos</span>
+  <h1>Estados Unidos gasta en salud 5,5 veces más por habitante que Chile</h1>
+  <p class="lead">Tablero que compara el gasto en salud por habitante de 35 países de la OCDE. Para una empresa de asistencia al viajero, es un indicador de referencia de cuánto puede costar una atención médica según el destino, útil para pensar coberturas y tarifas por región.</p>
+</div></header>
+
+<main class="w">
+  <div class="kpis" id="kpis"></div>
+
+  <div class="panel">
+    <h3>Gasto en salud por habitante</h3>
+    <p class="tag">Dólares internacionales de 2010, ajustados por poder de compra. Filtrá por año y región.</p>
+    <div class="fil">
+      <label for="anio">Año</label><select id="anio"></select>
+      <label for="region">Región</label><select id="region"><option value="">Todas</option></select>
+    </div>
+    <div class="bars" id="ranking"></div>
+  </div>
+
+  <div class="dos">
+    <div class="panel">
+      <h3>Destinos seleccionados contra Chile, 2015</h3>
+      <p class="tag">Cuántas veces el gasto por habitante de Chile (Chile = 1)</p>
+      <div class="bars" id="destinos"></div>
+    </div>
+    <div class="panel">
+      <h3>Promedio por región, 2015</h3>
+      <p class="tag">Con mínimo y máximo de cada región</p>
+      <div class="scroll"><table class="stack" id="regiones"></table></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Evolución 2000 a 2015</h3>
+    <p class="tag">Elegí países para comparar. Estados Unidos va resaltado.</p>
+    <div class="fil" id="paises"></div>
+    <svg class="lin" id="lineas" role="img" aria-label="Gráfico de líneas del gasto en salud por país"></svg>
+  </div>
+
+  <section style="border:0;padding-top:24px">
+    <h2>Preguntas de negocio</h2>
+    <ol>
+      <li>¿En qué destinos una urgencia médica ocurre dentro de un sistema de salud más caro?</li>
+      <li>¿Cómo se agrupan los destinos por región para pensar coberturas o tarifas?</li>
+      <li>¿Qué tan rápido crece el gasto en cada país?</li>
+    </ol>
+    <h2 style="margin-top:36px">Definición de métricas</h2>
+    <dl class="def">
+      <dt>Gasto en salud por habitante</dt><dd>Gasto corriente en salud del país (público y privado) ÷ población, en dólares internacionales de 2010 ajustados por poder de compra.</dd>
+      <dt>Índice vs. promedio</dt><dd>Gasto del país ÷ promedio simple de los 35 países del mismo año (promedio = 1,00).</dd>
+      <dt>Veces Chile</dt><dd>Gasto del país ÷ gasto de Chile del mismo año. Chile es la referencia latinoamericana disponible en la fuente.</dd>
+      <dt>Crecimiento 2005 a 2015</dt><dd>(Gasto 2015 ÷ gasto 2005 − 1) × 100. Es crecimiento real, porque la fuente ya descuenta la inflación.</dd>
+    </dl>
+    <h2 style="margin-top:36px">Hallazgos</h2>
+    <ul>
+      <li>Estados Unidos gastó 8.715 dólares por habitante en 2015: 2,51 veces el promedio de los 35 países y 5,5 veces Chile.</li>
+      <li>Destinos europeos como España, Italia y Francia quedan en un rango intermedio: España 1,8 veces Chile, Italia 1,9 y Francia 2,5.</li>
+      <li>México está por debajo de Chile (0,6 veces).</li>
+      <li>América del Norte promedia 6.502 dólares por habitante, casi el doble que Europa (3.456).</li>
+      <li>Corea del Sur (+92,6 %) y Chile (+68,7 %) son los que más aumentaron su gasto real entre 2005 y 2015.</li>
+    </ul>
+    <p class="tag">Limitación: el gasto por habitante no es el precio que paga un turista por una consulta. Es un indicador de referencia del costo del sistema. Para tarifar habría que cruzarlo con los costos reales de los casos atendidos. La serie pública que usé llega a 2015.</p>
+  </section>
+
+  <section id="sql" style="border:0;padding-top:0">
+    <h2>Consultas SQL</h2>
+    <p>Todas las cifras del tablero salen de estas consultas sobre el modelo de <a href="../../datos/modelo.sql">datos/modelo.sql</a>: JOIN con la dimensión de países, GROUP BY, agregación condicional, CROSS JOIN contra un valor de referencia y AVG OVER.</p>
+    <pre id="sqlTxt">Cargando consultas.sql…</pre>
+    <h3 style="margin-top:28px">Fuente</h3>
+    <ul>
+      <li>OCDE, Health Expenditure and Financing (OECD.Stat, 2017), en la versión publicada por Our World in Data. <a href="https://github.com/owid/owid-datasets">github.com/owid/owid-datasets</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer><div class="w">Andrea Meaño · <a href="../../index.html">Volver al portfolio</a></div></footer>
+
+<script src="../../assets/graficos.js"></script>
+<script src="datos.js"></script>
+<script>
+{
+  const D = DATOS;
+  const eeuu = D.destinos_seleccionados_2015.find(r => r.pais_es === 'Estados Unidos');
+  const idx = D.indice_vs_promedio_2015.find(r => r.pais_es === 'Estados Unidos');
+  const nA = D.promedio_por_region_2015.find(r => r.region === 'América del Norte');
+  const eu = D.promedio_por_region_2015.find(r => r.region === 'Europa');
+  document.getElementById('kpis').innerHTML = [
+    ['m', fmt(eeuu.veces_chile, 1) + ' veces', 'el gasto de Chile: Estados Unidos, 2015'],
+    ['', 'US$ ' + fmt(eeuu.gasto_salud_pc), 'por habitante en Estados Unidos'],
+    ['', fmt(idx.indice_vs_promedio, 2), 'índice de EE. UU. vs. promedio de 35 países'],
+    ['', 'US$ ' + fmt(nA.gasto_promedio) + ' / ' + fmt(eu.gasto_promedio), 'promedio América del Norte / Europa']
+  ].map(([c, v, t]) => `<div class="kpi ${c}"><b>${v}</b><span>${t}</span></div>`).join('');
+
+  const anios = [...new Set(D.gasto_por_anio.map(r => r.anio))].sort((a, b) => b - a);
+  const regs = [...new Set(D.gasto_por_anio.map(r => r.region))].sort();
+  const selA = document.getElementById('anio'), selR = document.getElementById('region');
+  selA.innerHTML = anios.map(a => `<option>${a}</option>`).join('');
+  selR.innerHTML += regs.map(r => `<option>${esc(r)}</option>`).join('');
+  const ranking = () => graficoBarras(document.getElementById('ranking'),
+    D.gasto_por_anio.filter(r => r.anio === +selA.value && (!selR.value || r.region === selR.value))
+      .map(r => ({etiqueta: r.pais_es, valor: r.gasto_salud_pc, destacado: r.pais_es === 'Estados Unidos' || r.pais_es === 'Chile'})),
+    v => 'US$ ' + fmt(v));
+  selA.addEventListener('change', ranking); selR.addEventListener('change', ranking); ranking();
+
+  graficoBarras(document.getElementById('destinos'),
+    D.destinos_seleccionados_2015.map(r => ({etiqueta: r.pais_es, valor: r.veces_chile, destacado: r.pais_es === 'Chile'})), v => fmt(v, 1));
+
+  document.getElementById('regiones').innerHTML =
+    '<thead><tr><th>Región</th><th class="n">Países</th><th class="n">Promedio</th><th class="n">Mín.</th><th class="n">Máx.</th></tr></thead><tbody>' +
+    D.promedio_por_region_2015.map(r => `<tr><td>${esc(r.region)}</td><td class="n">${r.paises}</td><td class="n">${fmt(r.gasto_promedio)}</td><td class="n">${fmt(r.gasto_minimo)}</td><td class="n">${fmt(r.gasto_maximo)}</td></tr>`).join('') + '</tbody>';
+
+  const porPais = {};
+  for (const r of D.gasto_por_anio) (porPais[r.pais_es] ||= []).push({x: r.anio, y: r.gasto_salud_pc});
+  for (const p in porPais) porPais[p].sort((a, b) => a.x - b.x);
+  const elegidos = new Set(['Estados Unidos', 'Francia', 'España', 'Italia', 'Chile', 'México']);
+  const caja = document.getElementById('paises');
+  caja.innerHTML = Object.keys(porPais).sort().map(p =>
+    `<label><input type="checkbox" value="${esc(p)}" ${elegidos.has(p) ? 'checked' : ''}>${esc(p)}</label>`).join('');
+  const dibujar = graficoLineas(document.getElementById('lineas'), () =>
+    [...elegidos].sort((a, b) => (a === 'Estados Unidos') - (b === 'Estados Unidos')).map(p => ({
+      nombre: p, puntos: porPais[p], color: p === 'Estados Unidos' ? 'var(--acc)' : 'var(--gris)', grosor: p === 'Estados Unidos' ? 3.5 : 2})));
+  caja.addEventListener('change', e => { e.target.checked ? elegidos.add(e.target.value) : elegidos.delete(e.target.value); dibujar(); });
+  dibujar();
+
+  mostrarSQL(document.getElementById('sqlTxt'));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Turismo emisivo en América Latina · Andrea Meaño</title>
+<meta name="description" content="Proyecto de muestra de BI con datos públicos del Banco Mundial, la OMT y Airbus: tablero interactivo, consultas SQL y hallazgos sobre turismo emisivo en América Latina.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/estilo.css">
+</head>
+<body>
+<nav class="top"><div class="w"><b>Andrea Meaño</b><a href="../../index.html">Inicio</a><a href="../../index.html#proyectos">Proyectos</a><a href="#sql">SQL</a></div></nav>
+
+<header class="campo"><div class="w" style="padding-top:44px;padding-bottom:36px">
+  <span class="tag" style="color:#1d1d1d">Proyecto de muestra con datos públicos</span>
+  <h1>Los argentinos viajaron al exterior 2,7 veces más en 2017 que en 2007</h1>
+  <p class="lead">Tablero sobre el mercado de viajeros internacionales de la región: cuántos viajan, cómo cambia la demanda año a año y hacia dónde va el turismo mundial. Es el tipo de análisis que usa una empresa de asistencia al viajero para dimensionar su mercado.</p>
+</div></header>
+
+<main class="w">
+  <div class="kpis" id="kpis"></div>
+
+  <div class="panel">
+    <h3>Salidas al exterior por cada 1.000 habitantes</h3>
+    <p class="tag">Elegí países y el año de inicio. Argentina va resaltada.</p>
+    <div class="fil" id="paises"></div>
+    <div class="fil"><label for="desde">Desde <strong id="desdeTxt"></strong></label><input type="range" id="desde" min="1995" max="2012" step="1" value="1995"></div>
+    <svg class="lin" id="lineas" role="img" aria-label="Gráfico de líneas de salidas turísticas por país"></svg>
+  </div>
+
+  <div class="dos">
+    <div class="panel">
+      <h3>Ranking regional 2017</h3>
+      <p class="tag">Salidas por cada 1.000 habitantes</p>
+      <div class="bars" id="ranking"></div>
+    </div>
+    <div class="panel">
+      <h3>Variación interanual de Argentina</h3>
+      <p class="tag">En %, calculada con LAG en SQL. Las caídas marcan crisis o restricciones.</p>
+      <div class="bars" id="variacion"></div>
+    </div>
+  </div>
+
+  <div class="dos">
+    <div class="panel">
+      <h3>Hacia dónde viaja el mundo</h3>
+      <p class="tag">Participación de cada región en las llegadas internacionales (OMT)</p>
+      <div class="fil"><label for="anioReg">Año</label><select id="anioReg"></select></div>
+      <div class="bars" id="regiones"></div>
+    </div>
+    <div class="panel">
+      <h3>Viajes en avión por habitante, 2019</h3>
+      <p class="tag">Ayuda a ver qué parte de los viajes se hace por aire (Airbus)</p>
+      <div class="bars" id="aereo"></div>
+    </div>
+  </div>
+
+  <section style="border:0;padding-top:24px">
+    <h2>Preguntas de negocio</h2>
+    <ol>
+      <li>¿Qué tan grande es el mercado de viajeros argentinos comparado con el resto de la región?</li>
+      <li>¿Cómo evolucionó la demanda y qué tan sensible es a las crisis?</li>
+      <li>¿Hacia qué regiones del mundo se concentra el turismo internacional?</li>
+    </ol>
+    <h2 style="margin-top:36px">Definición de métricas</h2>
+    <dl class="def">
+      <dt>Salidas por cada 1.000 habitantes</dt><dd>Salidas turísticas al exterior de residentes en el año ÷ población × 1.000. Permite comparar países de distinto tamaño.</dd>
+      <dt>Variación interanual</dt><dd>(Valor del año ÷ valor del año anterior − 1) × 100.</dd>
+      <dt>Veces vs. 2007</dt><dd>Valor 2017 ÷ valor 2007.</dd>
+      <dt>Participación por región</dt><dd>Llegadas de la región ÷ llegadas de todas las regiones en el mismo año.</dd>
+      <dt>Viajes aéreos por habitante</dt><dd>Viajes en avión en el año ÷ población.</dd>
+    </dl>
+    <h2 style="margin-top:36px">Hallazgos</h2>
+    <ul id="hallazgos">
+      <li>Argentina llegó a 276,9 salidas por cada 1.000 habitantes en 2017, un 16,2 % más que en 2016 y 2,66 veces el nivel de 2007.</li>
+      <li>Es el segundo país más viajero de la región, detrás de Uruguay (517,5).</li>
+      <li>La demanda es muy sensible a la economía: en 2002 cayó un 37,5 % y recién en 2011 superó el nivel de 2000.</li>
+      <li>Europa recibe la mitad de las llegadas internacionales del mundo (51 % en 2018); las Américas, alrededor del 16 %.</li>
+      <li>Argentina hace 0,41 viajes en avión por habitante, menos que Chile (0,93). Una hipótesis a validar es que una parte importante de sus viajes es terrestre o a países limítrofes.</li>
+    </ul>
+    <p class="tag">Limitación: las series públicas que usé llegan a 2017 (salidas), 2018 (llegadas por región) y 2019 (viajes aéreos). Con datos más recientes el tablero se actualiza volviendo a correr las mismas consultas.</p>
+  </section>
+
+  <section id="sql" style="border:0;padding-top:0">
+    <h2>Consultas SQL</h2>
+    <p>Todas las cifras del tablero salen de estas consultas sobre el modelo de <a href="../../datos/modelo.sql">datos/modelo.sql</a>: CTE, JOIN con una dimensión de países, agregación condicional y funciones de ventana (LAG, RANK, SUM OVER).</p>
+    <pre id="sqlTxt">Cargando consultas.sql…</pre>
+    <h3 style="margin-top:28px">Fuentes</h3>
+    <ul>
+      <li>Banco Mundial, World Development Indicators: salidas turísticas (ST.INT.DPRT) y población. <a href="https://data.worldbank.org/indicator/ST.INT.DPRT">data.worldbank.org</a></li>
+      <li>OMT (UNWTO), World Tourism Barometer: llegadas internacionales por región.</li>
+      <li>Airbus, Global Market Forecast 2019: viajes aéreos por habitante.</li>
+      <li>Las tres series, en la versión publicada por Our World in Data. <a href="https://github.com/owid/owid-datasets">github.com/owid/owid-datasets</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer><div class="w">Andrea Meaño · <a href="../../index.html">Volver al portfolio</a></div></footer>
+
+<script src="../../assets/graficos.js"></script>
+<script src="datos.js"></script>
+<script>
+{
+  const D = DATOS;
+  const k = D.kpi_argentina[0];
+  document.getElementById('kpis').innerHTML = [
+    ['m', fmt(k.salidas_2017, 1), 'salidas por cada 1.000 habitantes, Argentina 2017'],
+    ['', '+' + fmt(k.var_vs_2016_pct, 1) + ' %', 'contra 2016'],
+    ['', fmt(k.veces_vs_2007, 2) + ' veces', 'el nivel de 2007'],
+    ['', '2.º', 'lugar en la región, detrás de Uruguay']
+  ].map(([c, v, t]) => `<div class="kpi ${c}"><b>${v}</b><span>${t}</span></div>`).join('');
+
+  const porPais = {};
+  for (const r of D.serie_latam) (porPais[r.pais_es] ||= []).push({x: r.anio, y: r.salidas_x1000});
+  const elegidos = new Set(['Argentina', 'Uruguay', 'Chile', 'Brasil', 'México']);
+  const cajaPaises = document.getElementById('paises');
+  cajaPaises.innerHTML = Object.keys(porPais).map(p =>
+    `<label><input type="checkbox" value="${esc(p)}" ${elegidos.has(p) ? 'checked' : ''}>${esc(p)}</label>`).join('');
+  const desde = document.getElementById('desde'), desdeTxt = document.getElementById('desdeTxt');
+  const series = () => [...elegidos].sort((a, b) => (a === 'Argentina') - (b === 'Argentina')).map(p => ({
+    nombre: p,
+    puntos: porPais[p].filter(q => q.x >= +desde.value),
+    color: p === 'Argentina' ? 'var(--acc)' : 'var(--gris)',
+    grosor: p === 'Argentina' ? 3.5 : 2
+  }));
+  const ar2002 = D.variacion_argentina.find(r => r.anio === 2002);
+  const dibujar = graficoLineas(document.getElementById('lineas'), series,
+    {marcas: elegidos.has('Argentina') ? [{x: 2002, y: ar2002.salidas_x1000, texto: 'Crisis 2002'}] : []});
+  const redibujar = () => { desdeTxt.textContent = desde.value; dibujar(); };
+  cajaPaises.addEventListener('change', e => { e.target.checked ? elegidos.add(e.target.value) : elegidos.delete(e.target.value); redibujar(); });
+  desde.addEventListener('input', redibujar);
+  redibujar();
+
+  graficoBarras(document.getElementById('ranking'),
+    D.ranking_latam_2017.map(r => ({etiqueta: r.puesto + '. ' + r.pais_es, valor: r.salidas_x1000, destacado: r.pais_es === 'Argentina'})), v => fmt(v, 1));
+
+  const vari = D.variacion_argentina.filter(r => r.var_interanual_pct != null && r.anio >= 2000);
+  const maxAbs = Math.max(...vari.map(r => Math.abs(r.var_interanual_pct)));
+  document.getElementById('variacion').innerHTML = vari.map(r => {
+    const w = (50 * Math.abs(r.var_interanual_pct) / maxAbs).toFixed(1), neg = r.var_interanual_pct < 0;
+    return `<div class="bar${neg ? '' : ' d'}"><span>${r.anio}</span><i style="width:${w}%;margin-left:${neg ? (50 - w) : 50}%"></i><em>${fmt(r.var_interanual_pct, 1)} %</em></div>`;
+  }).join('');
+
+  const anios = [...new Set(D.llegadas_por_region.map(r => r.anio))];
+  const sel = document.getElementById('anioReg');
+  sel.innerHTML = anios.map(a => `<option ${a === Math.max(...anios) ? 'selected' : ''}>${a}</option>`).join('');
+  const regiones = () => graficoBarras(document.getElementById('regiones'),
+    D.llegadas_por_region.filter(r => r.anio === +sel.value).map(r => ({etiqueta: r.region, valor: r.participacion_pct, destacado: r.region === 'Américas'})), v => fmt(v, 1) + ' %');
+  sel.addEventListener('change', regiones); regiones();
+
+  graficoBarras(document.getElementById('aereo'),
+    D.viajes_aereos_2019.map(r => ({etiqueta: r.pais_es, valor: r.viajes_aereos_per_capita, destacado: r.pais_es === 'Argentina'})), v => fmt(v, 2));
+
+  mostrarSQL(document.getElementById('sqlTxt'));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+perfil,proveedor,modalidad,tarifa_hora
+Analista Desarrollador DB Jr.,Proveedor A,Célula,13200
+Analista Desarrollador DB Jr.,Proveedor A,Tiempo y material,14200
+Analista Desarrollador DB Jr.,Proveedor B,Célula,16100
+Analista Desarrollador DB Jr.,Proveedor B,Tiempo y material,16100
+Analista Desarrollador DB Jr.,Proveedor C,Célula,19700
+Analista Desarrollador DB Jr.,Proveedor C,Tiempo y material,19700
+Analista Desarrollador DB Jr.,Proveedor D,Célula,14100
+Analista Desarrollador DB Jr.,Proveedor D,Tiempo y material,12200
+Analista Desarrollador DB Jr.,Proveedor E,Célula,21100
+Analista Desarrollador DB Jr.,Proveedor E,Tiempo y material,20700
+Analista Desarrollador DB Sr.,Proveedor A,Célula,21500
+Analista Desarrollador DB Sr.,Proveedor A,Tiempo y material,23000
+Analista Desarrollador DB Sr.,Proveedor B,Célula,24400
+Analista Desarrollador DB Sr.,Proveedor B,Tiempo y material,24400
+Analista Desarrollador DB Sr.,Proveedor C,Célula,32500
+Analista Desarrollador DB Sr.,Proveedor C,Tiempo y material,32500
+Analista Desarrollador DB Sr.,Proveedor D,Célula,22700
+Analista Desarrollador DB Sr.,Proveedor D,Tiempo y material,21500
+Analista Desarrollador DB Sr.,Proveedor E,Célula,39400
+Analista Desarrollador DB Sr.,Proveedor E,Tiempo y material,38600
+Analista Desarrollador DB Ssr.,Proveedor A,Célula,17300
+Analista Desarrollador DB Ssr.,Proveedor A,Tiempo y material,18600
+Analista Desarrollador DB Ssr.,Proveedor B,Célula,20400
+Analista Desarrollador DB Ssr.,Proveedor B,Tiempo y material,20400
+Analista Desarrollador DB Ssr.,Proveedor C,Célula,21900
+Analista Desarrollador DB Ssr.,Proveedor C,Tiempo y material,21900
+Analista Desarrollador DB Ssr.,Proveedor D,Célula,17600
+Analista Desarrollador DB Ssr.,Proveedor D,Tiempo y material,16700
+Analista Desarrollador DB Ssr.,Proveedor E,Célula,30200
+Analista Desarrollador DB Ssr.,Proveedor E,Tiempo y material,29600
+Analista Funcional Jr.,Proveedor A,Célula,11600
+Analista Funcional Jr.,Proveedor A,Tiempo y material,12400
+Analista Funcional Jr.,Proveedor B,Célula,16100
+Analista Funcional Jr.,Proveedor B,Tiempo y material,16100
+Analista Funcional Jr.,Proveedor C,Célula,14500
+Analista Funcional Jr.,Proveedor C,Tiempo y material,14500
+Analista Funcional Jr.,Proveedor D,Célula,14100
+Analista Funcional Jr.,Proveedor D,Tiempo y material,12300
+Analista Funcional Jr.,Proveedor E,Célula,15000
+Analista Funcional Jr.,Proveedor E,Tiempo y material,14700
+Analista Funcional Sr.,Proveedor A,Célula,20600
+Analista Funcional Sr.,Proveedor A,Tiempo y material,22100
+Analista Funcional Sr.,Proveedor B,Célula,24400
+Analista Funcional Sr.,Proveedor B,Tiempo y material,24400
+Analista Funcional Sr.,Proveedor C,Célula,25100
+Analista Funcional Sr.,Proveedor C,Tiempo y material,25100
+Analista Funcional Sr.,Proveedor D,Célula,26900
+Analista Funcional Sr.,Proveedor D,Tiempo y material,24900
+Analista Funcional Sr.,Proveedor E,Célula,32200
+Analista Funcional Sr.,Proveedor E,Tiempo y material,31500
+Analista Funcional Ssr.,Proveedor A,Célula,16500
+Analista Funcional Ssr.,Proveedor A,Tiempo y material,17700
+Analista Funcional Ssr.,Proveedor B,Célula,20400
+Analista Funcional Ssr.,Proveedor B,Tiempo y material,20400
+Analista Funcional Ssr.,Proveedor C,Célula,20800
+Analista Funcional Ssr.,Proveedor C,Tiempo y material,20800
+Analista Funcional Ssr.,Proveedor D,Célula,17700
+Analista Funcional Ssr.,Proveedor D,Tiempo y material,16500
+Analista Funcional Ssr.,Proveedor E,Célula,21300
+Analista Funcional Ssr.,Proveedor E,Tiempo y material,20800
+Arquitecto Software,Proveedor A,Célula,31400
+Arquitecto Software,Proveedor A,Tiempo y material,33600
+Arquitecto Software,Proveedor B,Célula,37200
+Arquitecto Software,Proveedor B,Tiempo y material,37200
+Arquitecto Software,Proveedor C,Célula,37700
+Arquitecto Software,Proveedor C,Tiempo y material,37700
+Arquitecto Software,Proveedor D,Célula,40400
+Arquitecto Software,Proveedor D,Tiempo y material,39300
+Arquitecto Software,Proveedor E,Célula,52200
+Arquitecto Software,Proveedor E,Tiempo y material,51200
+Desarrollador Backend Jr.,Proveedor A,Célula,13200
+Desarrollador Backend Jr.,Proveedor A,Tiempo y material,14200
+Desarrollador Backend Jr.,Proveedor B,Célula,16100
+Desarrollador Backend Jr.,Proveedor B,Tiempo y material,16100
+Desarrollador Backend Jr.,Proveedor C,Célula,15100
+Desarrollador Backend Jr.,Proveedor C,Tiempo y material,15100
+Desarrollador Backend Jr.,Proveedor D,Célula,16300
+Desarrollador Backend Jr.,Proveedor D,Tiempo y material,12200
+Desarrollador Backend Jr.,Proveedor E,Célula,17200
+Desarrollador Backend Jr.,Proveedor E,Tiempo y material,16900
+Desarrollador Backend Sr.,Proveedor A,Célula,21500
+Desarrollador Backend Sr.,Proveedor A,Tiempo y material,23000
+Desarrollador Backend Sr.,Proveedor B,Célula,24400
+Desarrollador Backend Sr.,Proveedor B,Tiempo y material,24400
+Desarrollador Backend Sr.,Proveedor C,Célula,31400
+Desarrollador Backend Sr.,Proveedor C,Tiempo y material,31400
+Desarrollador Backend Sr.,Proveedor D,Célula,36400
+Desarrollador Backend Sr.,Proveedor D,Tiempo y material,35000
+Desarrollador Backend Sr.,Proveedor E,Célula,41800
+Desarrollador Backend Sr.,Proveedor E,Tiempo y material,41000
+Desarrollador Backend Ssr.,Proveedor A,Célula,17300
+Desarrollador Backend Ssr.,Proveedor A,Tiempo y material,18600
+Desarrollador Backend Ssr.,Proveedor B,Célula,20400
+Desarrollador Backend Ssr.,Proveedor B,Tiempo y material,20400
+Desarrollador Backend Ssr.,Proveedor C,Célula,23100
+Desarrollador Backend Ssr.,Proveedor C,Tiempo y material,23100
+Desarrollador Backend Ssr.,Proveedor D,Célula,28600
+Desarrollador Backend Ssr.,Proveedor D,Tiempo y material,26300
+Desarrollador Backend Ssr.,Proveedor E,Célula,27300
+Desarrollador Backend Ssr.,Proveedor E,Tiempo y material,26700
+Desarrollador Frontend Jr.,Proveedor A,Célula,13200
+Desarrollador Frontend Jr.,Proveedor A,Tiempo y material,14200
+Desarrollador Frontend Jr.,Proveedor B,Célula,16100
+Desarrollador Frontend Jr.,Proveedor B,Tiempo y material,16100
+Desarrollador Frontend Jr.,Proveedor C,Célula,15100
+Desarrollador Frontend Jr.,Proveedor C,Tiempo y material,15100
+Desarrollador Frontend Jr.,Proveedor D,Célula,16300
+Desarrollador Frontend Jr.,Proveedor D,Tiempo y material,14200
+Desarrollador Frontend Jr.,Proveedor E,Célula,19100
+Desarrollador Frontend Jr.,Proveedor E,Tiempo y material,18700
+Desarrollador Frontend Sr.,Proveedor A,Célula,21500
+Desarrollador Frontend Sr.,Proveedor A,Tiempo y material,23000
+Desarrollador Frontend Sr.,Proveedor B,Célula,24400
+Desarrollador Frontend Sr.,Proveedor B,Tiempo y material,24400
+Desarrollador Frontend Sr.,Proveedor C,Célula,31400
+Desarrollador Frontend Sr.,Proveedor C,Tiempo y material,31400
+Desarrollador Frontend Sr.,Proveedor D,Célula,36900
+Desarrollador Frontend Sr.,Proveedor D,Tiempo y material,35000
+Desarrollador Frontend Sr.,Proveedor E,Célula,35000
+Desarrollador Frontend Sr.,Proveedor E,Tiempo y material,34300
+Desarrollador Frontend Ssr.,Proveedor A,Célula,17300
+Desarrollador Frontend Ssr.,Proveedor A,Tiempo y material,18600
+Desarrollador Frontend Ssr.,Proveedor B,Célula,20400
+Desarrollador Frontend Ssr.,Proveedor B,Tiempo y material,20400
+Desarrollador Frontend Ssr.,Proveedor C,Célula,23100
+Desarrollador Frontend Ssr.,Proveedor C,Tiempo y material,23100
+Desarrollador Frontend Ssr.,Proveedor D,Célula,28600
+Desarrollador Frontend Ssr.,Proveedor D,Tiempo y material,26200
+Desarrollador Frontend Ssr.,Proveedor E,Célula,25300
+Desarrollador Frontend Ssr.,Proveedor E,Tiempo y material,24800
+Desarrollador Mobile Jr.,Proveedor A,Célula,16500
+Desarrollador Mobile Jr.,Proveedor A,Tiempo y material,17700
+Desarrollador Mobile Jr.,Proveedor B,Célula,16100
+Desarrollador Mobile Jr.,Proveedor B,Tiempo y material,16100
+Desarrollador Mobile Jr.,Proveedor C,Célula,20000
+Desarrollador Mobile Jr.,Proveedor C,Tiempo y material,20000
+Desarrollador Mobile Jr.,Proveedor D,Célula,14900
+Desarrollador Mobile Jr.,Proveedor D,Tiempo y material,12400
+Desarrollador Mobile Jr.,Proveedor E,Célula,17400
+Desarrollador Mobile Jr.,Proveedor E,Tiempo y material,17100
+Desarrollador Mobile Sr.,Proveedor A,Célula,33000
+Desarrollador Mobile Sr.,Proveedor A,Tiempo y material,35400
+Desarrollador Mobile Sr.,Proveedor B,Célula,24400
+Desarrollador Mobile Sr.,Proveedor B,Tiempo y material,24400
+Desarrollador Mobile Sr.,Proveedor C,Célula,31400
+Desarrollador Mobile Sr.,Proveedor C,Tiempo y material,31400
+Desarrollador Mobile Sr.,Proveedor D,Célula,34400
+Desarrollador Mobile Sr.,Proveedor D,Tiempo y material,31900
+Desarrollador Mobile Sr.,Proveedor E,Célula,42000
+Desarrollador Mobile Sr.,Proveedor E,Tiempo y material,41200
+Desarrollador Mobile Ssr.,Proveedor A,Célula,26400
+Desarrollador Mobile Ssr.,Proveedor A,Tiempo y material,28300
+Desarrollador Mobile Ssr.,Proveedor B,Célula,20400
+Desarrollador Mobile Ssr.,Proveedor B,Tiempo y material,20400
+Desarrollador Mobile Ssr.,Proveedor C,Célula,21900
+Desarrollador Mobile Ssr.,Proveedor C,Tiempo y material,21900
+Desarrollador Mobile Ssr.,Proveedor D,Célula,22700
+Desarrollador Mobile Ssr.,Proveedor D,Tiempo y material,20800
+Desarrollador Mobile Ssr.,Proveedor E,Célula,27300
+Desarrollador Mobile Ssr.,Proveedor E,Tiempo y material,26700
+Diseñador UX/UI Sr.,Proveedor A,Célula,20600
+Diseñador UX/UI Sr.,Proveedor A,Tiempo y material,22100
+Diseñador UX/UI Sr.,Proveedor B,Célula,24400
+Diseñador UX/UI Sr.,Proveedor B,Tiempo y material,24400
+Diseñador UX/UI Sr.,Proveedor C,Célula,23100
+Diseñador UX/UI Sr.,Proveedor C,Tiempo y material,23100
+Diseñador UX/UI Sr.,Proveedor D,Célula,32100
+Diseñador UX/UI Sr.,Proveedor D,Tiempo y material,30600
+Diseñador UX/UI Sr.,Proveedor E,Célula,32100
+Diseñador UX/UI Sr.,Proveedor E,Tiempo y material,31400
+Diseñador UX/UI Ssr.,Proveedor A,Célula,16500
+Diseñador UX/UI Ssr.,Proveedor A,Tiempo y material,17700
+Diseñador UX/UI Ssr.,Proveedor B,Célula,20400
+Diseñador UX/UI Ssr.,Proveedor B,Tiempo y material,20400
+Diseñador UX/UI Ssr.,Proveedor C,Célula,17600
+Diseñador UX/UI Ssr.,Proveedor C,Tiempo y material,17600
+Diseñador UX/UI Ssr.,Proveedor D,Célula,20800
+Diseñador UX/UI Ssr.,Proveedor D,Tiempo y material,19800
+Diseñador UX/UI Ssr.,Proveedor E,Célula,19900
+Diseñador UX/UI Ssr.,Proveedor E,Tiempo y material,19500
+Líder Tecnico,Proveedor A,Célula,23100
+Líder Tecnico,Proveedor A,Tiempo y material,24800
+Líder Tecnico,Proveedor B,Célula,31000
+Líder Tecnico,Proveedor B,Tiempo y material,31000
+Líder Tecnico,Proveedor C,Célula,31600
+Líder Tecnico,Proveedor C,Tiempo y material,31600
+Líder Tecnico,Proveedor D,Célula,38100
+Líder Tecnico,Proveedor D,Tiempo y material,36500
+Líder Tecnico,Proveedor E,Célula,39600
+Líder Tecnico,Proveedor E,Tiempo y material,38800
+Maquetador Web/Mobile,Proveedor A,Célula,18200
+Maquetador Web/Mobile,Proveedor A,Tiempo y material,19500
+Maquetador Web/Mobile,Proveedor B,Célula,20400
+Maquetador Web/Mobile,Proveedor B,Tiempo y material,20400
+Maquetador Web/Mobile,Proveedor C,Célula,16700
+Maquetador Web/Mobile,Proveedor C,Tiempo y material,16700
+Maquetador Web/Mobile,Proveedor D,Célula,30400
+Maquetador Web/Mobile,Proveedor D,Tiempo y material,29300
+Maquetador Web/Mobile,Proveedor E,Célula,19400
+Maquetador Web/Mobile,Proveedor E,Tiempo y material,19000
+Scrum Master,Proveedor A,Célula,21500
+Scrum Master,Proveedor A,Tiempo y material,23000
+Scrum Master,Proveedor B,Célula,31000
+Scrum Master,Proveedor B,Tiempo y material,31000
+Scrum Master,Proveedor C,Célula,33400
+Scrum Master,Proveedor C,Tiempo y material,33400
+Scrum Master,Proveedor D,Célula,31200
+Scrum Master,Proveedor D,Tiempo y material,30300
+Scrum Master,Proveedor E,Célula,49300
+Scrum Master,Proveedor E,Tiempo y material,48300
+Tester Jr.,Proveedor A,Célula,6600
+Tester Jr.,Proveedor A,Tiempo y material,7100
+Tester Jr.,Proveedor B,Célula,14700
+Tester Jr.,Proveedor B,Tiempo y material,14700
+Tester Jr.,Proveedor C,Célula,14500
+Tester Jr.,Proveedor C,Tiempo y material,14500
+Tester Jr.,Proveedor D,Célula,14100
+Tester Jr.,Proveedor D,Tiempo y material,12200
+Tester Jr.,Proveedor E,Célula,14600
+Tester Jr.,Proveedor E,Tiempo y material,14300
+Tester Sr.,Proveedor A,Célula,16500
+Tester Sr.,Proveedor A,Tiempo y material,17700
+Tester Sr.,Proveedor B,Célula,20300
+Tester Sr.,Proveedor B,Tiempo y material,20300
+Tester Sr.,Proveedor C,Célula,25100
+Tester Sr.,Proveedor C,Tiempo y material,25100
+Tester Sr.,Proveedor D,Célula,22100
+Tester Sr.,Proveedor D,Tiempo y material,21100
+Tester Sr.,Proveedor E,Célula,29400
+Tester Sr.,Proveedor E,Tiempo y material,28800
+Tester Ssr.,Proveedor A,Célula,11600
+Tester Ssr.,Proveedor A,Tiempo y material,12400
+Tester Ssr.,Proveedor B,Célula,15900
+Tester Ssr.,Proveedor B,Tiempo y material,15900
+Tester Ssr.,Proveedor C,Célula,20000
+Tester Ssr.,Proveedor C,Tiempo y material,20000
+Tester Ssr.,Proveedor D,Célula,16500
+Tester Ssr.,Proveedor D,Tiempo y material,15600
+Tester Ssr.,Proveedor E,Célula,24800
+Tester Ssr.,Proveedor E,Tiempo y material,24300

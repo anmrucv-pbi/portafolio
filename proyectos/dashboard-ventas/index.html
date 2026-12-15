@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard de ventas y desempeño · Andrea Meaño</title>
+<meta name="description" content="Dashboard de Power BI de ventas y desempeño hecho con el dataset público Northwind: análisis general, desempeño por empleado y ventas por categoría.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/estilo.css">
+</head>
+<body>
+<nav class="top"><div class="w"><b>Andrea Meaño</b><a href="../../index.html">Inicio</a><a href="../../index.html#proyectos">Proyectos</a></div></nav>
+
+<header class="campo"><div class="w" style="padding-top:44px;padding-bottom:36px">
+  <span class="tag" style="color:#1d1d1d">Power BI · Proyecto de práctica con el dataset público Northwind</span>
+  <h1>Dashboard de ventas y desempeño</h1>
+  <p class="lead">Un reporte de cuatro páginas para seguir la facturación por mercado, medio de envío, vendedor y categoría de producto, con navegación por botones y filtros por año, vendedor y continente.</p>
+</div></header>
+
+<main class="w">
+  <div class="kpis">
+    <div class="kpi m"><b>US$ 3,74 mill.</b><span>facturación total del período</span></div>
+    <div class="kpi"><b>62,7 %</b><span>de la facturación viene de Europa</span></div>
+    <div class="kpi"><b>33,6 %</b><span>se concentró en 2014 y 2015</span></div>
+    <div class="kpi"><b>4</b><span>páginas con navegación por botones</span></div>
+  </div>
+
+  <section style="border:0;padding-top:8px">
+    <h2>Objetivo</h2>
+    <p>Responder en un solo reporte dónde se vende, cómo se envía, quién vende más y qué categorías mueven el negocio, para que un gerente comercial encuentre la respuesta en pocos clics.</p>
+
+    <div class="galeria">
+      <figure><img src="img/2_analisis_general.png" alt="Página Análisis general del dashboard: tarjetas de facturación, embudo por envío, mapa, tabla anual, treemap y gráfico solar" loading="lazy">
+        <figcaption><strong>Análisis general.</strong> Facturación total y por continente, facturación por medio de envío, mapa por continente, país y ciudad, tabla anual con mejor y peor venta, participación en el total y variación interanual con semáforo y calificación por estrellas, treemap por país y gráfico solar por continente, país y año.</figcaption></figure>
+      <figure><img src="img/3_desempeno_por_empleado.png" alt="Página Desempeño por empleado: filtros de año y apellido, tortas por continente y envío, ventas por vendedor y año, facturación por apellido" loading="lazy">
+        <figcaption><strong>Desempeño por empleado.</strong> Filtro de rango de años y de vendedor, facturación por continente y por medio de envío, evolución de ventas por vendedor y año, y ranking de facturación por vendedor.</figcaption></figure>
+      <figure><img src="img/4_ventas_por_categoria.png" alt="Página Ventas por categoría: matriz continente y país por categoría con íconos, y embudo de cantidades por categoría con filtro de continente" loading="lazy">
+        <figcaption><strong>Ventas por categoría.</strong> Matriz de cantidades por continente, país y categoría (con íconos por categoría), filtro por continente y embudo de cantidades por categoría.</figcaption></figure>
+      <figure><img src="img/1_portada.jpg" alt="Portada del dashboard con botones de navegación a las tres páginas" loading="lazy">
+        <figcaption><strong>Portada.</strong> Menú con botones para ir a cada página; cada página tiene un botón para volver.</figcaption></figure>
+    </div>
+  </section>
+
+  <section style="border:0;padding-top:0">
+    <h2>Qué muestran los datos</h2>
+    <ul>
+      <li>Europa aporta US$ 2,34 mill. (62,7 %) y América US$ 1,40 mill. (37,3 %).</li>
+      <li>El envío marítimo es el de mayor facturación (US$ 1,48 mill., 39,4 %), seguido del aéreo (31,4 %) y el terrestre (29,2 %).</li>
+      <li>2014 y 2015 fueron los mejores años (17,5 % y 16,2 % del total), con una caída fuerte en 2016.</li>
+      <li>Peacock es quien más factura (US$ 719 mil), seguida de Leverling y Davolio.</li>
+      <li>Bebidas y lácteos son las categorías con más unidades vendidas (26 mil cada una); frutas y verduras, la de menos (8 mil).</li>
+      <li>Alemania y Estados Unidos son los países con más unidades vendidas.</li>
+    </ul>
+    <h2 style="margin-top:36px">Qué apliqué</h2>
+    <dl class="def">
+      <dt>Diseño</dt><dd>Portada con navegación por botones, íconos por categoría y una paleta en dos tonos de azul para separar Europa de América.</dd>
+      <dt>Métricas</dt><dd>Facturación total y por segmento, mejor y peor venta, participación en el total y variación interanual.</dd>
+      <dt>Formato condicional</dt><dd>Barras de datos en la variación interanual y calificación por estrellas por año.</dd>
+      <dt>Interacción</dt><dd>Filtro de rango de años, filtro por vendedor, segmentador por continente, jerarquías con drill-down (continente, país, ciudad) y una cinta tipo ticker con las ventas por año.</dd>
+      <dt>Herramienta</dt><dd>Power BI.</dd>
+    </dl>
+    <p class="tag" style="margin-top:20px">Datos: Northwind, base de ejemplo pública de ventas de Microsoft. Las imágenes son capturas del reporte.</p>
+  </section>
+</main>
+
+<footer><div class="w">Andrea Meaño · <a href="../../index.html">Volver al portfolio</a></div></footer>
+</body>
+</html>

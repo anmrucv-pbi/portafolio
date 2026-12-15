@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tarifas de proveedores de desarrollo · Andrea Meaño</title>
+<meta name="description" content="Prueba técnica de BI con datos ficticios: comparación de tarifas de cinco proveedores de células de desarrollo, análisis de requerimientos e ingresos, y recomendación de ahorro.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/estilo.css">
+</head>
+<body>
+<nav class="top"><div class="w"><b>Andrea Meaño</b><a href="../../index.html">Inicio</a><a href="../../index.html#proyectos">Proyectos</a><a href="#sql">SQL</a></div></nav>
+
+<header class="campo"><div class="w" style="padding-top:44px;padding-bottom:36px">
+  <span class="tag" style="color:#1d1d1d">Prueba técnica de Power BI · datos ficticios</span>
+  <h1>Pasar el perfil más contratado a la mejor opción baja su tarifa hasta un 34,6 %</h1>
+  <p class="lead">Análisis tarifario y de requerimientos de proveedores de células de desarrollo: qué proveedor conviene para cada perfil y modalidad, qué perfiles se contratan más y dónde hay una oportunidad de ahorro para el negocio.</p>
+</div></header>
+
+<main class="w">
+  <div class="kpis" id="kpis"></div>
+
+  <section style="border:0;padding-top:16px">
+    <h2>Preguntas de negocio</h2>
+    <ol>
+      <li>¿Qué proveedor ofrece la menor tarifa para cada perfil, seniority y modalidad de contratación?</li>
+      <li>¿Qué perfiles se contratan más, con qué proveedores y en qué modalidad?</li>
+      <li>¿Qué áreas concentran los ingresos de recursos y dónde hay una oportunidad de ahorro?</li>
+    </ol>
+
+    <h2 style="margin-top:36px">Conclusiones</h2>
+    <h3>Análisis tarifario</h3>
+    <p>El modelo compara los cinco proveedores segmentando por perfil, seniority y modalidad. El Proveedor A en modalidad célula tiene la tarifa más atractiva en general: es el más barato en 17 de los 24 perfiles. Las excepciones son pocas: el Proveedor D en tiempo y material para Desarrollador Backend Jr., Analista Desarrollador DB Jr. y Ssr. y Desarrollador Mobile Jr.; el B para Mobile Sr. y Ssr.; y el C para Maquetador Web/Mobile. El selector de proveedores permite elegir la menor tarifa dentro de la modalidad que defina la empresa.</p>
+    <h3>Análisis de requerimientos</h3>
+    <p>Entre los requerimientos cerrados con el recurso ingresado, el perfil más contratado es Analista Funcional Sr. en tiempo y material (43 recursos), sobre todo con los proveedores E (17) y A (10). Para ese mismo perfil, el Proveedor A en célula cuesta 6,8 % menos que en tiempo y material, y 34,6 % menos que el Proveedor E en tiempo y material.</p>
+    <h3>Análisis de ingresos</h3>
+    <p>Una sola dependencia jerárquica concentra 72 de los 167 recursos ingresados, la mayoría en tiempo y material. El perfil que más pide es Analista Funcional Sr., a través de los proveedores E y A. Es el mismo perfil donde está la oportunidad de ahorro.</p>
+
+    <h2 style="margin-top:36px">Recomendación</h2>
+    <p class="nota">Pasar la contratación de Analista Funcional Sr. a modalidad célula con el Proveedor A, empezando por la dependencia que más recursos pide, y usar el selector de proveedores para cada nuevo requerimiento.</p>
+  </section>
+
+  <div class="panel">
+    <h3>Comparador de tarifas por perfil</h3>
+    <p class="tag">Tarifa por hora de cada proveedor y modalidad. La opción más barata va resaltada.</p>
+    <div class="fil">
+      <label for="perfil">Perfil</label><select id="perfil"></select>
+      <label for="modalidad">Modalidad</label><select id="modalidad"><option value="">Las dos</option><option>Célula</option><option>Tiempo y material</option></select>
+    </div>
+    <div class="bars" id="comparador"></div>
+  </div>
+
+  <section style="border:0;padding-top:8px">
+    <h2>Cómo lo armé</h2>
+    <dl class="def">
+      <dt>Modelo en Power BI</dt><dd>Tablas de tarifario, requerimientos, candidatos e ingresos, relacionadas por requerimiento, perfil y proveedor, con segmentadores de proveedor, perfil, seniority y modalidad. Las conclusiones se presentaron en una presentación de tres láminas.</dd>
+      <dt>Esta versión web</dt><dd>Reproduce el análisis tarifario con SQL sobre el tarifario normalizado (perfil, proveedor, modalidad, tarifa).</dd>
+      <dt>Datos</dt><dd>Ficticios, provistos para la prueba técnica. Los proveedores se llaman A a E.</dd>
+    </dl>
+  </section>
+
+  <section id="sql" style="border:0;padding-top:0">
+    <h2>Consultas SQL</h2>
+    <p>ROW_NUMBER para encontrar la opción más barata por perfil, conteo de perfiles ganados por proveedor, agregación condicional para comparar modalidades y un escenario de ahorro con CROSS JOIN.</p>
+    <pre id="sqlTxt">Cargando consultas.sql…</pre>
+  </section>
+</main>
+
+<footer><div class="w">Andrea Meaño · <a href="../../index.html">Volver al portfolio</a></div></footer>
+
+<script src="../../assets/graficos.js"></script>
+<script src="datos.js"></script>
+<script>
+{
+  const D = DATOS;
+  const ganA = D.perfiles_ganados.find(r => r.proveedor === 'Proveedor A');
+  const esc1 = D.escenario_analista_funcional_sr;
+  const aTym = esc1.find(r => r.proveedor === 'Proveedor A' && r.modalidad === 'Tiempo y material');
+  const eTym = esc1.find(r => r.proveedor === 'Proveedor E' && r.modalidad === 'Tiempo y material');
+  document.getElementById('kpis').innerHTML = [
+    ['m', fmt(-eTym.ahorro_vs_mejor_opcion_pct, 1) + ' %', 'menos por hora: Analista Funcional Sr. del Proveedor E (tiempo y material) al A (célula)'],
+    ['', fmt(-aTym.ahorro_vs_mejor_opcion_pct, 1) + ' %', 'menos dentro del Proveedor A, de tiempo y material a célula'],
+    ['', ganA.perfiles_con_tarifa_minima + ' de 24', 'perfiles donde el Proveedor A es el más barato'],
+    ['', '43', 'Analistas Funcionales Sr. ingresados en tiempo y material']
+  ].map(([c, v, t]) => `<div class="kpi ${c}"><b>${v}</b><span>${t}</span></div>`).join('');
+
+  const perfiles = [...new Set(D.tarifas_por_perfil.map(r => r.perfil))];
+  const selP = document.getElementById('perfil'), selM = document.getElementById('modalidad');
+  selP.innerHTML = perfiles.map(p => `<option ${p === 'Analista Funcional Sr.' ? 'selected' : ''}>${esc(p)}</option>`).join('');
+  const comparar = () => {
+    const filas = D.tarifas_por_perfil.filter(r => r.perfil === selP.value && (!selM.value || r.modalidad === selM.value));
+    const min = Math.min(...filas.map(r => r.tarifa_hora));
+    graficoBarras(document.getElementById('comparador'),
+      filas.map(r => ({etiqueta: r.proveedor.replace('Proveedor ', '') + ' · ' + (r.modalidad === 'Célula' ? 'Célula' : 'T y M'), valor: r.tarifa_hora, destacado: r.tarifa_hora === min})),
+      v => '$ ' + fmt(v));
+  };
+  selP.addEventListener('change', comparar); selM.addEventListener('change', comparar); comparar();
+
+  mostrarSQL(document.getElementById('sqlTxt'));
+}
+</script>
+</body>
+</html>
