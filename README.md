@@ -17,6 +17,15 @@ Cada tablero web incluye las preguntas de negocio, la definición de las métric
 
 Los tableros que desarrollé en las empresas donde trabajé son privados y confidenciales. Por eso en el portfolio los describo en palabras y no los muestro.
 
+## Apps
+
+Apps de práctica hechas con desarrollo asistido por IA. Son públicas y no usan datos reales.
+
+| App | Qué hace | Tecnología |
+|---|---|---|
+| [Libreta de Fierros](https://github.com/anmrucv-pbi/progreso-entrenamiento-practica) | Registra entrenamientos de fuerza y muestra la progresión por ejercicio. | Next.js, React, TypeScript, Tailwind CSS |
+| [Atlas de Sellos](https://github.com/anmrucv-pbi/atlas-de-sellos-practica) | Tracker de viajes con mapa del mundo interactivo, estadísticas y gráficos. | Next.js, React, TypeScript, d3-geo, Tailwind CSS |
+
 ## Estructura
 
 ```
