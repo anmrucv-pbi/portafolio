@@ -27,8 +27,8 @@ Apps de práctica hechas con desarrollo asistido por IA. Son públicas y no usan
 | App | Qué hace | Tecnología |
 |---|---|---|
 | [CRM de clientes](https://github.com/Zentenio/crm-clientes-practica) | Seguimiento comercial de clientes con tablero kanban por etapas, alertas y resumen. Demo: http://64.177.48.210/ | Next.js, React, TypeScript, Tailwind CSS |
-| [Libreta de Fierros](https://github.com/anmrucv-pbi/progreso-entrenamiento-practica) | Registra entrenamientos de fuerza y muestra la progresión por ejercicio. | Next.js, React, TypeScript, Tailwind CSS |
-| [Atlas de Sellos](https://github.com/anmrucv-pbi/atlas-de-sellos-practica) | Tracker de viajes con mapa del mundo interactivo, estadísticas y gráficos. | Next.js, React, TypeScript, d3-geo, Tailwind CSS |
+| [Libreta de Fierros](https://github.com/anmrucv-pbi/progreso-entrenamiento-practica) | Registra entrenamientos de fuerza y muestra la progresión por ejercicio. Demo: https://anmrucv-pbi.github.io/progreso-entrenamiento-practica/libreta-de-fierros.html | Next.js, React, TypeScript, Tailwind CSS |
+| [Atlas de Sellos](https://github.com/anmrucv-pbi/atlas-de-sellos-practica) | Tracker de viajes con mapa del mundo interactivo, estadísticas y gráficos. Demo: https://anmrucv-pbi.github.io/atlas-de-sellos-practica/ | Next.js, React, TypeScript, d3-geo, Tailwind CSS |
 
 ## Estructura
 
