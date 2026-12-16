@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cómo creció un e-commerce de alimentos en 2024 · Andrea Meaño</title>
+<meta name="description" content="Trabajo final del curso Business Intelligence Consulting (Talento Tech): limpieza de datos, dashboard en Looker Studio y storytelling para un e-commerce de alimentos.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/estilo.css">
+</head>
+<body>
+<nav class="top"><div class="w"><b>Andrea Meaño</b><a href="../../index.html">Inicio</a><a href="../../index.html#proyectos">Proyectos</a><a href="#conclusiones">Conclusiones</a></div></nav>
+
+<header class="campo"><div class="w" style="padding-top:44px;padding-bottom:36px">
+  <span class="tag" style="color:#1d1d1d">Trabajo final · Business Intelligence Consulting, Talento Tech (2026)</span>
+  <h1>¿Cómo creció realmente este e-commerce en 2024?</h1>
+  <p class="lead">Trabajo final del curso, como consultora de BI para un e-commerce de alimentos ficticio. Limpié e integré cinco tablas, armé un dashboard en Looker Studio y conté los resultados con storytelling. Los datos son del curso y son ficticios.</p>
+</div></header>
+
+<main class="w">
+  <div class="kpis" id="kpis"></div>
+
+  <div class="panel">
+    <h3>Facturación mensual de ventas completas, 2024</h3>
+    <p class="tag">Meses del 1 (enero) al 12 (diciembre). Enero tiene solo 7 ventas porque la carga empieza a fin de mes: no es una caída real.</p>
+    <svg class="lin" id="mensual" role="img" aria-label="Gráfico de líneas de la facturación mensual"></svg>
+  </div>
+
+  <div class="dos">
+    <div class="panel">
+      <h3>Facturación por categoría</h3>
+      <p class="tag">Ventas completas. Carnicería duplica el promedio de las categorías.</p>
+      <div class="bars" id="categorias"></div>
+    </div>
+    <div class="panel">
+      <h3>Facturación por método de pago</h3>
+      <p class="tag">Ventas completas. Mercado Pago y Transferencia son los más usados.</p>
+      <div class="bars" id="metodos"></div>
+    </div>
+  </div>
+
+  <div class="dos">
+    <div class="panel">
+      <h3>Estado de las ventas</h3>
+      <p class="tag">Cantidad de ventas sobre 3.000</p>
+      <div class="bars" id="estados"></div>
+    </div>
+    <div class="panel">
+      <h3>Productos que más facturan</h3>
+      <p class="tag">Los 6 primeros, ventas completas</p>
+      <div class="bars" id="productos"></div>
+    </div>
+  </div>
+
+  <section style="border:0;padding-top:24px">
+    <h2>Preguntas de negocio</h2>
+    <ol>
+      <li>¿Cómo evolucionaron las ventas mes a mes durante 2024?</li>
+      <li>¿Qué categorías y productos generan más ingresos?</li>
+      <li>¿Qué métodos de pago y regiones pesan más?</li>
+      <li>¿Cuántas ventas quedan sin completarse?</li>
+    </ol>
+
+    <h2 style="margin-top:36px">Cómo lo armé</h2>
+    <ol>
+      <li><b>Calidad de datos.</b> Revisé las cinco tablas (categorías, métodos de pago, productos, clientes y ventas). Encontré 29 ventas duplicadas, fechas en formatos mezclados y errores de tipeo en nombres de productos y columnas.</li>
+      <li><b>Limpieza e integración.</b> Corregí los errores, saqué los duplicados, unifiqué las fechas e integré todo en una sola tabla de ventas con BUSCARV y BUSCARX.</li>
+      <li><b>Análisis.</b> Facturación mensual, estadística descriptiva y totales por categoría, producto, método de pago, región y estado.</li>
+      <li><b>Dashboard en Looker Studio.</b> Tres tarjetas (ingresos, transacciones y unidades), barras por categoría, línea mensual y una tabla de calor de región por método de pago, con filtros de categoría, región y fecha.</li>
+      <li><b>Storytelling.</b> Una presentación que responde la pregunta del título y termina en acciones.</li>
+    </ol>
+    <p>También analicé un gráfico de torta mal usado y propuse reemplazarlo por barras horizontales, que se comparan más fácil.</p>
+
+    <h2 id="conclusiones" style="margin-top:36px">Conclusiones</h2>
+    <ul>
+      <li>Las ventas son estables: de febrero a diciembre la facturación mensual se mueve entre $6.965 y $8.869. Los picos son marzo ($8.838) y diciembre ($8.869).</li>
+      <li>Carnicería es la categoría que más factura ($23.483), el doble del promedio. Asado, Milanesa y Pizza congelada están entre los productos que más venden.</li>
+      <li>El 84 % de las ventas se completó (2.523) y el 15,6 % quedó pendiente (467). Esas ventas pendientes son ingresos que todavía no entraron.</li>
+      <li>Buenos Aires es la región que más factura, con el 36,5 % del total.</li>
+    </ul>
+
+    <h2 style="margin-top:36px">Recomendaciones</h2>
+    <ol>
+      <li><b>Stock:</b> asegurar el stock de Carnicería y de los productos más vendidos (Asado, Milanesa y Pizza congelada).</li>
+      <li><b>Pendientes:</b> enviar recordatorios en el pago para bajar las ventas pendientes, sobre todo con Mercado Pago y Transferencia.</li>
+      <li><b>Campañas:</b> concentrar las campañas en marzo y diciembre, que son los meses de más venta.</li>
+    </ol>
+    <p class="tag">Limitación: hay un solo año de datos y enero está incompleto, así que no se puede saber si los picos se repiten todos los años.</p>
+
+    <h3 style="margin-top:28px">Herramientas</h3>
+    <p>Excel y Google Sheets (limpieza, BUSCARV, BUSCARX y tablas dinámicas), Looker Studio (dashboard) y Google Slides (storytelling).</p>
+  </section>
+</main>
+
+<footer><div class="w">Andrea Meaño · <a href="../../index.html">Volver al portfolio</a></div></footer>
+
+<script src="../../assets/graficos.js"></script>
+<script>
+{
+  const mensual = [255.98, 7370.28, 8837.72, 7639.11, 7459.69, 8605.66, 7677.98, 8055.87, 8210.48, 7783.32, 6965.29, 8868.51];
+  const cat = {Bebidas: 10139.93, 'Carnicería': 23482.51, Congelados: 12808.33, Conservas: 4265.37, 'Frutas y Verduras': 6504.58, 'Galletitas y Snacks': 6005.84, 'Lácteos': 13374.94, 'Panadería': 11148.39};
+  const met = {Efectivo: 15930.38, 'Mercado Pago': 26326.25, 'Tarjeta de crédito': 7702.69, 'Tarjeta de débito': 15717.35, Transferencia: 22053.22};
+  const prod = {Asado: 7596.96, Milanesa: 5187.2, 'Pizza congelada': 5129.4, 'Queso rallado': 4980.57, 'Queso cremoso': 4617.64, Pollo: 4565.76};
+  const total = mensual.reduce((a, b) => a + b, 0);
+  const orden = o => Object.entries(o).sort((a, b) => b[1] - a[1]);
+  document.getElementById('kpis').innerHTML = [
+    ['m', '$' + fmt(total), 'facturación de ventas completas, 2024'],
+    ['', '3.000', 'ventas registradas'],
+    ['', '84 %', 'de las ventas completadas (2.523)'],
+    ['', '15,6 %', 'de las ventas pendientes (467)']
+  ].map(([c, v, t]) => `<div class="kpi ${c}"><b>${v}</b><span>${t}</span></div>`).join('');
+  const dibujarMensual = graficoLineas(document.getElementById('mensual'), () => [{nombre: 'Facturación', puntos: mensual.map((y, i) => ({x: i + 1, y})), color: 'var(--acc)', grosor: 3}],
+    {marcas: [{x: 3, y: mensual[2], texto: 'Mar'}, {x: 12, y: mensual[11], texto: 'Dic'}]});
+  dibujarMensual();
+  graficoBarras(document.getElementById('categorias'), orden(cat).map(([e, v]) => ({etiqueta: e, valor: v, destacado: e === 'Carnicería'})), v => '$' + fmt(v));
+  graficoBarras(document.getElementById('metodos'), orden(met).map(([e, v]) => ({etiqueta: e, valor: v, destacado: e === 'Mercado Pago' || e === 'Transferencia'})), v => '$' + fmt(v));
+  graficoBarras(document.getElementById('estados'), [['Completa', 2523], ['Pendiente', 467], ['Cancelada', 10]].map(([e, v]) => ({etiqueta: e, valor: v, destacado: e === 'Pendiente'})));
+  graficoBarras(document.getElementById('productos'), orden(prod).map(([e, v]) => ({etiqueta: e, valor: v, destacado: e === 'Asado'})), v => '$' + fmt(v));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ventas y campañas de marketing con Python · Andrea Meaño</title>
+<meta name="description" content="Trabajo final del curso Data Analytics (Talento Tech): limpieza, análisis estadístico y visualización en Python de ventas y campañas de marketing de una empresa ficticia.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/estilo.css">
+</head>
+<body>
+<nav class="top"><div class="w"><b>Andrea Meaño</b><a href="../../index.html">Inicio</a><a href="../../index.html#proyectos">Proyectos</a><a href="#conclusiones">Conclusiones</a></div></nav>
+
+<header class="campo"><div class="w" style="padding-top:44px;padding-bottom:36px">
+  <span class="tag" style="color:#1d1d1d">Trabajo final · Data Analytics, Talento Tech (2026)</span>
+  <h1>Más ventas, no precios más bajos: qué impulsa el ingreso de una tienda</h1>
+  <p class="lead">Análisis en Python de las ventas de 2024 y de la efectividad de las campañas de marketing de una tienda ficticia de electrodomésticos, electrónica y decoración. Tres fuentes: 3.035 ventas, 567 clientes y 90 campañas. Los datos son del curso y son ficticios.</p>
+</div></header>
+
+<main class="w">
+  <div class="kpis" id="kpis"></div>
+
+  <div class="dos">
+    <div class="panel">
+      <h3>Variación de ventas según el canal de la campaña</h3>
+      <p class="tag">En el mes de lanzamiento, con costos parecidos entre canales</p>
+      <div class="bars" id="canales"></div>
+    </div>
+    <div class="panel">
+      <h3>Participación de cada categoría en el ingreso</h3>
+      <p class="tag">Ingreso 2024, datos limpios</p>
+      <div class="bars" id="categorias"></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>¿Qué explica el ingreso?</h3>
+    <p class="tag">Correlación de Pearson (r). Cerca de 1 es una relación fuerte y cerca de 0, ninguna.</p>
+    <div class="bars" id="correlaciones"></div>
+  </div>
+
+  <section style="border:0;padding-top:24px">
+    <h2>Preguntas de negocio</h2>
+    <ol>
+      <li>¿Qué impulsa las ventas: el precio, la cantidad o la inversión en marketing?</li>
+      <li>¿Qué productos rinden más que el promedio?</li>
+      <li>¿Qué canal de campaña funciona mejor?</li>
+    </ol>
+
+    <h2 style="margin-top:36px">Cómo lo armé</h2>
+    <ol>
+      <li><b>Recopilación y calidad.</b> Cargué las tres fuentes y revisé su calidad. Las ventas tenían 35 duplicados, 2 registros incompletos, el precio como texto con el signo $ y fechas en formatos distintos.</li>
+      <li><b>Limpieza y transformación.</b> Limpié los datos, identifiqué los productos de alto rendimiento y uní las ventas con las campañas de marketing.</li>
+      <li><b>Análisis.</b> Estadística descriptiva, análisis exploratorio, correlaciones y un conjunto final de hallazgos clave.</li>
+      <li><b>Visualización.</b> Gráficos con Matplotlib y Seaborn, un dashboard interactivo con Plotly y una presentación de 10 a 12 minutos.</li>
+    </ol>
+    <p>Limpiar cambió las conclusiones: con los duplicados, abril parecía el mejor mes. Con los datos limpios, el mejor mes es mayo y el más flojo es junio.</p>
+
+    <h2 id="conclusiones" style="margin-top:36px">Conclusiones</h2>
+    <ul>
+      <li>Las ventas de 2024 suman $1,47 millones en 2.998 ventas y son estables, con un desvío del 8 % entre meses.</li>
+      <li>Las tres categorías están parejas: Electrodomésticos 34,4 %, Electrónica 32,9 % y Decoración 32,7 %.</li>
+      <li>Cuatro productos de alto rendimiento (Lámpara de mesa, Auriculares, Microondas y Cafetera) son el 13 % del catálogo y generan el 19,7 % del ingreso.</li>
+      <li>El ingreso depende de cuántas ventas hay (r = 0,90), no del precio: el precio casi no cambia la cantidad que se compra.</li>
+      <li>Invertir más en marketing no se asocia con más ingreso (r = 0,24). Con costos parecidos, Email se asocia a +13,7 % de ventas y TV a −10,8 %.</li>
+    </ul>
+    <p>En resumen, para vender más lo que más pesa no es el precio ni gastar más en publicidad, sino lograr que haya más ventas, apoyándose en los productos que mejor funcionan y en Email como canal.</p>
+
+    <h2 style="margin-top:36px">Recomendaciones</h2>
+    <ol>
+      <li>Apuntar a que se compre más seguido, más que a bajar precios.</li>
+      <li>Pasar parte del presupuesto de TV a Email.</li>
+      <li>Aprovechar los cuatro productos de alto rendimiento y revisar qué pasa con Candelabro, Tablet y Heladera, que se venden poco.</li>
+      <li>Revisar el segundo semestre: desde junio las ventas están por debajo de la media aunque hubo más campañas.</li>
+    </ol>
+
+    <h3 style="margin-top:28px">Limitaciones</h3>
+    <ul>
+      <li>Las ventas no tienen identificador de cliente, así que no se pudo analizar quién compra.</li>
+      <li>No se sabe qué venta viene de qué campaña: los resultados de marketing son asociaciones, no causas.</li>
+      <li>Hay un solo año de datos. Con más datos, el próximo paso sería una regresión lineal para estimar el ingreso.</li>
+    </ul>
+
+    <h3 style="margin-top:28px">Herramientas</h3>
+    <p>Python en Google Colab: pandas, NumPy, SciPy (estadística), Matplotlib, Seaborn y Plotly.</p>
+  </section>
+</main>
+
+<footer><div class="w">Andrea Meaño · <a href="../../index.html">Volver al portfolio</a></div></footer>
+
+<script src="../../assets/graficos.js"></script>
+<script>
+{
+  document.getElementById('kpis').innerHTML = [
+    ['m', '$1,47 M', 'de ingreso en 2024'],
+    ['', '2.998', 'ventas después de limpiar'],
+    ['', '19,7 %', 'del ingreso en 4 productos (13 % del catálogo)'],
+    ['', '+13,7 %', 'de ventas con Email, frente a −10,8 % con TV']
+  ].map(([c, v, t]) => `<div class="kpi ${c}"><b>${v}</b><span>${t}</span></div>`).join('');
+
+  // Barras con valores positivos y negativos, centradas en cero.
+  const canales = [['Email', 13.7], ['Redes sociales', 4], ['TV', -10.8]];
+  const max = Math.max(...canales.map(c => Math.abs(c[1])));
+  document.getElementById('canales').innerHTML = canales.map(([n, v]) => {
+    const w = (50 * Math.abs(v) / max).toFixed(1);
+    const barra = v >= 0 ? `<i style="margin-left:50%;width:${w}%"></i>` : `<i style="margin-left:${(50 - w).toFixed(1)}%;width:${w}%;background:var(--gris)"></i>`;
+    return `<div class="bar${n === 'Email' ? ' d' : ''}"><span>${esc(n)}</span><div style="border-left:0">${barra}</div><em>${n === 'Redes sociales' ? '≈ ' : ''}${v > 0 ? '+' : v < 0 ? '−' : ''}${fmt(Math.abs(v), 1)} %</em></div>`;
+  }).join('');
+
+  graficoBarras(document.getElementById('categorias'),
+    [['Electrodomésticos', 34.4], ['Electrónica', 32.9], ['Decoración', 32.7]].map(([e, v]) => ({etiqueta: e, valor: v, destacado: false})), v => fmt(v, 1) + ' %');
+  graficoBarras(document.getElementById('correlaciones'),
+    [['Cantidad de ventas e ingreso', 0.90], ['Inversión en marketing e ingreso', 0.24], ['Precio y cantidad', 0]].map(([e, v]) => ({etiqueta: e, valor: v, destacado: v > 0.5})), v => v ? fmt(v, 2) : '≈ 0');
+}
+</script>
+</body>
+</html>

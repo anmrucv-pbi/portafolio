@@ -8,6 +8,9 @@ Analista de BI en Buenos Aires. Ingeniera, con formación en sistemas y experien
 
 | Proyecto | Qué muestra | Herramientas |
 |---|---|---|
+| [¿Cómo creció un e-commerce en 2024?](proyectos/tpi-bi-consulting/) | Trabajo final de Business Intelligence Consulting (Talento Tech): limpieza e integración de cinco tablas, dashboard y storytelling con recomendaciones. Datos ficticios del curso. | Excel, Google Sheets, Looker Studio |
+| [Ventas y campañas de marketing](proyectos/tpi-data-analytics/) | Trabajo final de Data Analytics (Talento Tech): qué impulsa el ingreso y qué canal de campaña funciona mejor. Datos ficticios del curso. | Python: pandas, NumPy, SciPy, Matplotlib, Seaborn, Plotly |
+| [Gestión de inventario](https://github.com/anmrucv-pbi/Proyecto-final-pyt) | Programa de consola para registrar, buscar, actualizar y eliminar productos, con reporte de bajo stock. | Python, SQLite |
 | [Dashboard de ventas y desempeño](proyectos/dashboard-ventas/) | Facturación por mercado, medio de envío, vendedor y categoría, en cuatro páginas con navegación y filtros. Dataset público Northwind. | Power BI |
 | [Tarifas de proveedores de desarrollo](proyectos/tarifas-proveedores/) | Prueba técnica con datos ficticios: qué proveedor conviene para cada perfil y modalidad, y una oportunidad de ahorro de hasta 34,6 % en el perfil más contratado. | Power BI, SQL |
 | [Turismo emisivo en América Latina](proyectos/turismo-emisivo/) | Proyecto de muestra con datos públicos del Banco Mundial, la OMT y Airbus: cuántos viajan al exterior y cómo cambia la demanda. | SQL, tablero web |
