@@ -88,3 +88,7 @@ dl.def dt{font-weight:600}dl.def dd{margin:0;color:var(--sub)}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.hero>div:first-child{padding:40px 20px 8px}.hero figure{padding:16px 20px 40px}
  .exp,dl.def{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}.bar{grid-template-columns:minmax(0,96px) minmax(0,1fr) minmax(0,58px)}section{padding:44px 0}}
+
+.card .res{font-size:14px;color:var(--sub);border-left:3px solid var(--acc);padding-left:10px;margin:4px 0 10px}
+.card .res b{color:var(--ink)}
+.exp .logro{margin:10px 0 0;border-left:3px solid var(--acc);padding-left:12px;max-width:80ch}
